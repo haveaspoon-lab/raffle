@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>天行團隊 Skywalker - 抽獎系統</title>
+    <style>
+        body { font-family: "Microsoft JhengHei", sans-serif; background-color: #f4f4f4; text-align: center; padding: 20px; }
+        .container { background: white; max-width: 500px; margin: auto; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        img { max-width: 200px; margin-bottom: 20px; }
+        h2 { color: #B8860B; }
+        textarea { width: 100%; height: 150px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; padding: 10px; font-size: 16px; }
+        input { width: 60px; padding: 5px; font-size: 16px; text-align: center; }
+        button { background-color: #B8860B; color: white; border: none; padding: 10px 30px; font-size: 18px; border-radius: 5px; cursor: pointer; margin-top: 20px; }
+        button:hover { background-color: #8B6508; }
+        #result { margin-top: 30px; font-size: 24px; font-weight: bold; color: #333; white-space: pre-line; border-top: 2px solid #eee; padding-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <img src="LOGO.jpg" alt="天行團隊 Logo">
+    <h2>活動抽獎系統</h2>
+    
+    <p>請輸入名單 (一人一行)：</p>
+    <textarea id="nameList" placeholder="張三&#10;李四&#10;王五..."></textarea>
+    
+    <div>
+        抽獎人數：<input type="number" id="winnerCount" value="1" min="1">
+    </div>
+    
+    <button onclick="draw()">開始抽獎</button>
+    
+    <div id="result"></div>
+</div>
+
+<script>
+    function draw() {
+        const text = document.getElementById('nameList').value;
+        const count = parseInt(document.getElementById('winnerCount').value);
+        const resultDiv = document.getElementById('result');
+        
+        // 整理名單
+        let names = text.split('\n').map(n => n.trim()).filter(n => n !== "");
+        
+        if (names.length === 0) {
+            alert("請先輸入人員名單！");
+            return;
+        }
+        if (count > names.length) {
+            alert("抽獎人數不能超過總人數！");
+            return;
+        }
+
+        // 隨機抽取不重複名單
+        let winners = [];
+        for (let i = 0; i < count; i++) {
+            const randomIndex = Math.floor(Math.random() * names.length);
+            winners.push(names.splice(randomIndex, 1)[0]);
+        }
+
+        // 顯示結果
+        resultDiv.innerHTML = "🎊 中獎名單 🎊<br>" + winners.join('<br>');
+    }
+</script>
+
+</body>
+</html>
